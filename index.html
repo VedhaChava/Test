@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherSphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Live forecast dashboard</p>
+        <h1>WeatherSphere</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
+          <span class="theme-label">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="search-panel glass">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <input id="cityInput" type="text" placeholder="Search city (e.g. Hyderabad, Mysore, London)" autocomplete="off" />
+          <div id="suggestions" class="suggestions hidden" role="listbox" aria-label="City suggestions"></div>
+        </div>
+        <button id="searchBtn" class="primary-btn">Search</button>
+        <button id="locationBtn" class="secondary-btn">Use My Location</button>
+      </div>
+      <p class="search-tip">No API key needed. Open and use directly in your browser.</p>
+    </section>
+
+    <section id="statusCard" class="status-card hidden"></section>
+
+    <main class="dashboard">
+      <section class="hero glass">
+        <div class="hero-left">
+          <p id="currentDate" class="muted"></p>
+          <h2 id="locationName">Search for a city</h2>
+          <p id="weatherDescription" class="weather-description">Current weather will appear here.</p>
+          <div class="current-main">
+            <div id="weatherIcon" class="weather-icon">⛅</div>
+            <div>
+              <div class="temp-line">
+                <span id="currentTemp" class="temp-value">--°</span>
+                <span id="feelsLike" class="muted">Feels like --°</span>
+              </div>
+              <div class="badge-row">
+                <span id="aqStyleBadge" class="chip">Smart forecast</span>
+                <span id="sunStateBadge" class="chip">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span class="metric-label">Humidity</span>
+              <strong id="humidity">--%</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Wind</span>
+              <strong id="wind">-- km/h</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Pressure</span>
+              <strong id="pressure">-- hPa</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">UV Index</span>
+              <strong id="uv">--</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Visibility</span>
+              <strong id="visibility">-- km</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Precipitation</span>
+              <strong id="precip">-- mm</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-two">
+        <section class="glass panel">
+          <div class="panel-head">
+            <h3>Next 24 Hours</h3>
+            <span class="muted">3-hour view</span>
+          </div>
+          <div id="hourlyList" class="hourly-list"></div>
+        </section>
+
+        <section class="glass panel">
+          <div class="panel-head">
+            <h3>5-Day Forecast</h3>
+            <span class="muted">Daily outlook</span>
+          </div>
+          <div id="dailyList" class="daily-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built with HTML, CSS, and JavaScript. Weather data from Open-Meteo.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
